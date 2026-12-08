@@ -1,1 +1,50 @@
 # agy-personal-config
+
+Antigravity (AGY) 向けの**個人用**グローバル設定・プラグインを管理するリポジトリです。  
+`~/.gemini/config/` にはセッション情報や自動生成ファイルが混在するため、ディレクトリ丸ごとではなく、プラグイン単位で切り出して本リポジトリで管理しています。
+
+> [!NOTE]
+> このリポジトリは作者の個人用設定です。必要に応じて内容を変更して利用してください。
+
+## 構成
+
+```text
+agy-personal-config/
+└── personal-rules/
+    ├── plugin.json
+    └── rules/
+        └── pwsh-gh-encoding.md
+```
+
+### `personal-rules`
+全リポジトリで常時適用されるグローバルルールをまとめたプラグインです。
+
+- **`rules/pwsh-gh-encoding.md`**: Windows (`pwsh`) 環境で `gh` CLI（`gh pr create` / `edit`、`gh issue create` / `edit` 等）を実行する際の文字化け・エスケープ誤りを防ぐルール
+  - バッククォート・改行・非 ASCII 文字（日本語など）を含む本文は、コマンドライン引数に直接渡さず UTF-8（BOM なし）の一時ファイルに書き出して `--body-file <path>` で渡し、実行後に削除する
+  - 単純な 1 行の英語であっても、`pwsh` のダブルクォート内で `` \` `` とエスケープせずシングルクォート `'...'` を使う
+
+## 使い方（設定方法）
+
+Windows 環境でのシンボリックリンク権限やツール相性の問題を避けるため、Antigravity の `plugins.json` から本リポジトリを直接参照して利用します。
+
+1. 本リポジトリをローカルの任意のディレクトリにクローンします。
+
+   ```powershell
+   git clone https://github.com/asabon/agy-personal-config.git E:\work\agy-personal-config
+   ```
+
+2. `~/.gemini/config/plugins.json`（Windows の場合は `C:\Users\<ユーザー名>\.gemini\config\plugins.json`）を作成・編集し、`entries` にクローンしたリポジトリのパスを登録します。
+
+   ```json
+   {
+     "entries": [
+       {
+         "path": "E:/work/agy-personal-config"
+       }
+     ]
+   }
+   ```
+
+   `plugins.json` の `entries` に指定したディレクトリは 1 階層下がスキャンされるため、配下の `personal-rules/` が自動的に検出・有効化されます。
+
+3. 設定後に新しく開始した Antigravity セッションから、どのワークスペースでもルールが自動的に適用されます。
