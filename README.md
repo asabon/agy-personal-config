@@ -25,7 +25,7 @@ agy-personal-config/
 
 ## 使い方（設定方法）
 
-Windows 環境でのシンボリックリンク権限やツール相性の問題を避けるため、Antigravity の `plugins.json` から本リポジトリを直接参照して利用します。
+Windows 環境でドライブレター付きパスを `plugins.json` に指定すると認識されない場合があるため、管理者権限不要で作成できるディレクトリジャンクションを使って Antigravity のグローバルプラグインディレクトリ（`~/.gemini/config/plugins/`）にリンクします。
 
 1. 本リポジトリをローカルの任意のディレクトリにクローンします。
 
@@ -33,18 +33,10 @@ Windows 環境でのシンボリックリンク権限やツール相性の問題
    git clone https://github.com/asabon/agy-personal-config.git E:\work\agy-personal-config
    ```
 
-2. `~/.gemini/config/plugins.json`（Windows の場合は `C:\Users\<ユーザー名>\.gemini\config\plugins.json`）を作成・編集し、`entries` にクローンしたリポジトリのパスを登録します。
+2. `C:\Users\<ユーザー名>\.gemini\config\plugins\personal-rules` に、クローンした `personal-rules` へのディレクトリジャンクションを作成します。
 
-   ```json
-   {
-     "entries": [
-       {
-         "path": "E:/work/agy-personal-config"
-       }
-     ]
-   }
+   ```powershell
+   New-Item -ItemType Junction -Path "$HOME\.gemini\config\plugins\personal-rules" -Target "E:\work\agy-personal-config\personal-rules"
    ```
 
-   `plugins.json` の `entries` に指定したディレクトリは 1 階層下がスキャンされるため、配下の `personal-rules/` が自動的に検出・有効化されます。
-
-3. 設定後に新しく開始した Antigravity セッションから、どのワークスペースでもルールが自動的に適用されます。
+3. `agy plugin list` で `personal-rules (enabled)` と表示されることを確認します。新しく開始した Antigravity セッションから、どのワークスペースでもルールが自動的に適用されます。
