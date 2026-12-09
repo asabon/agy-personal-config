@@ -1,3 +1,7 @@
+---
+trigger: always_on
+---
+
 # PowerShell (`pwsh`) `gh` CLI Encoding & Escaping Rules
 
 When running `gh` CLI commands (such as `gh pr create`, `gh pr edit`, `gh issue create`, `gh issue edit`, `gh pr comment`, `gh issue comment`) in a Windows PowerShell (`pwsh`) environment:
