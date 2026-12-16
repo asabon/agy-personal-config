@@ -1,7 +1,7 @@
 ---
-test: "Write-Output 'No test suite configured'"
-lint: "Write-Output 'No linter configured'"
-typecheck: "Write-Output 'No typecheck configured'"
+test: "echo No test suite configured"
+lint: "echo No linter configured"
+typecheck: "echo No typecheck configured"
 code: ["README.md", "personal-rules/**"]
 wt_cmd: "pwsh -File C:\\Users\\asabo\\.gemini\\config\\skills\\agent-worktree\\scripts\\wt.ps1"
 issue_create: "gh issue create"
