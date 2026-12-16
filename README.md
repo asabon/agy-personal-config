@@ -1,5 +1,10 @@
 # agy-personal-config
 
+[![License: MIT](https://img.shields.io/github/license/asabon/agy-personal-config)](LICENSE)
+![Last Commit](https://img.shields.io/github/last-commit/asabon/agy-personal-config)
+![Antigravity Plugin](https://img.shields.io/badge/Antigravity-Plugin-blueviolet)
+![Platform](https://img.shields.io/badge/platform-Windows%20%7C%20PowerShell-blue)
+
 Antigravity (AGY) 向けの**個人用**グローバル設定・プラグインを管理するリポジトリです。  
 `~/.gemini/config/` にはセッション情報や自動生成ファイルが混在するため、ディレクトリ丸ごとではなく、プラグイン単位で切り出して本リポジトリで管理しています。
 
