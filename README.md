@@ -21,6 +21,8 @@ agy-personal-config/
     │   ├── pwsh-gh-encoding.md
     │   └── windows-shell-compat.md
     └── skills/
+        ├── gh-status/
+        │   └── SKILL.md
         └── repo-status/
             └── SKILL.md
 ```
@@ -34,6 +36,8 @@ agy-personal-config/
 - **`rules/windows-shell-compat.md`**: Windows 環境で Node.js の `shell: true`（`agent-devflow` や `npm scripts` 等）が `pwsh` ではなく `cmd.exe` を起動することに起因する失敗を防ぐルール
   - 設定ファイル（`.flow/agent-devflow/project.md` や `package.json` 等）には `Write-Output` などの PowerShell 専用コマンドレットを直接書かず、`echo`・`node`・`npm` 等のクロスシェル対応コマンド、または `pwsh -NoProfile -Command "..."` を使う
   - チェックコマンドの動作確認時は `pwsh` 上だけでなく `node` の `spawnSync(..., { shell: true })` でも終了コード `0` を確認する
+- **`skills/gh-status/SKILL.md`**: GitHub リモートのステータス確認スキル（読み取り専用）
+  - open な Issue（`gh issue list --state open --limit 20`）と open な PR（`gh pr list --state open --limit 20`）を確認して報告する（`gh` 未導入・未認証・非 GitHub リポジトリ時は理由を伝えて終了）
 - **`skills/repo-status/SKILL.md`**: リポジトリのステータス確認スキル（読み取り専用）
   - 未コミット・未追跡ファイル（`git status -sb`）、ワークツリーの残骸や prune 対象（`git worktree list` / `git worktree prune --dry-run`）、リモートとの差分や `git stash list` を確認して報告する
 
