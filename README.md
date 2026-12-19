@@ -1,7 +1,6 @@
 # agy-personal-config
 
 [![License: MIT](https://img.shields.io/github/license/asabon/agy-personal-config)](LICENSE)
-![Last Commit](https://img.shields.io/github/last-commit/asabon/agy-personal-config)
 ![Antigravity Plugin](https://img.shields.io/badge/Antigravity-Plugin-blueviolet)
 ![Platform](https://img.shields.io/badge/platform-Windows%20%7C%20PowerShell-blue)
 
