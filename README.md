@@ -1,11 +1,10 @@
 # agy-personal-config
 
 [![License: MIT](https://img.shields.io/github/license/asabon/agy-personal-config)](LICENSE)
-![Antigravity Plugin](https://img.shields.io/badge/Antigravity-Plugin-blueviolet)
-![Platform](https://img.shields.io/badge/platform-Windows%20%7C%20PowerShell-blue)
+![Format: Antigravity Plugin](https://img.shields.io/badge/format-Antigravity%20Plugin-blueviolet)
 
-Antigravity (AGY) 向けの**個人用**グローバル設定・プラグインを管理するリポジトリです。  
-`~/.gemini/config/` にはセッション情報や自動生成ファイルが混在するため、ディレクトリ丸ごとではなく、プラグイン単位で切り出して本リポジトリで管理しています。
+AI コーディングエージェント向けの**個人用**ルール・スキルを管理するリポジトリです。  
+ひとまずは管理をシンプルにするため、Antigravity (AGY) のプラグイン形式（`personal-rules/`）にまとめて配置しています。`~/.gemini/config/` にはセッション情報や自動生成ファイルが混在するため、ディレクトリ丸ごとではなくプラグイン単位で切り出して本リポジトリで管理しています。
 
 > [!NOTE]
 > このリポジトリは作者の個人用設定です。必要に応じて内容を変更して利用してください。
@@ -29,6 +28,16 @@ agy-personal-config/
 ### `personal-rules`
 全リポジトリで適用されるグローバルルールおよびスキルをまとめたプラグインです。
 
+現時点では、以下のように性質の異なるものが混在しています。
+
+| ファイル | 対象・依存性 |
+| :--- | :--- |
+| `plugin.json` | Antigravity 向け（プラグイン定義） |
+| `rules/pwsh-gh-encoding.md` | Windows / `pwsh` 向け（`trigger: always_on` のみ Antigravity 仕様） |
+| `rules/windows-shell-compat.md` | Windows / Node.js 向け（`trigger: always_on` のみ Antigravity 仕様） |
+| `skills/gh-status/SKILL.md` | ツール・プラットフォーム非依存（標準的な `SKILL.md` 形式） |
+| `skills/repo-status/SKILL.md` | ツール・プラットフォーム非依存（標準的な `SKILL.md` 形式） |
+
 - **`rules/pwsh-gh-encoding.md`**: Windows (`pwsh`) 環境で `gh` CLI（`gh pr create` / `edit`、`gh issue create` / `edit` 等）を実行する際の文字化け・エスケープ誤りを防ぐルール
   - バッククォート・改行・非 ASCII 文字（日本語など）を含む本文は、コマンドライン引数に直接渡さず UTF-8（BOM なし）の一時ファイルに書き出して `--body-file <path>` で渡し、実行後に削除する
   - 単純な 1 行の英語であっても、`pwsh` のダブルクォート内で `` \` `` とエスケープせずシングルクォート `'...'` を使う
@@ -40,7 +49,7 @@ agy-personal-config/
 - **`skills/repo-status/SKILL.md`**: リポジトリのステータス確認スキル（読み取り専用）
   - 未コミット・未追跡ファイル（`git status -sb`）、ワークツリーの残骸や prune 対象（`git worktree list` / `git worktree prune --dry-run`）、リモートとの差分や `git stash list` を確認して報告する
 
-## 使い方（設定方法）
+## 使い方（Antigravity での設定方法）
 
 Windows 環境でドライブレター付きパスを `plugins.json` に指定すると認識されない場合があるため、管理者権限不要で作成できるディレクトリジャンクションを使って Antigravity のグローバルプラグインディレクトリ（`~/.gemini/config/plugins/`）にリンクします。
 
